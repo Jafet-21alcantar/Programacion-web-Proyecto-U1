@@ -60,11 +60,12 @@ main { height: 100vh; height: 100dvh; }
   height: 480px;
   margin: 0;
   background: #1a1a1a;
-  border-radius: 14px;
+  border-radius: 10px;
   overflow: hidden;
   cursor: pointer;
   transition: scale .35s ease;
 }
+
 .card:hover { scale: 1.06; }
 .card img {
   width: 100%;
@@ -72,7 +73,7 @@ main { height: 100vh; height: 100dvh; }
   object-fit: cover;
   display: block;
 }
-
+.card.ancha { flex-basis: 680px; }
 /* Tarjeta glass: oculta hasta que la foto se enfoca */
 .glass {
   position: fixed;
