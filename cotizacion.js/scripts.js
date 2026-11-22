@@ -1,8 +1,3 @@
-
-// ========================================
-// 1. OBTENER LOS ELEMENTOS DEL HTML
-// ========================================
-
 // Botones de los paquetes
 const botones = document.querySelectorAll(".btn-cotizar");
 
@@ -25,9 +20,8 @@ const total = document.getElementById("total");
 
 const mensaje = document.getElementById("mensaje");
 
-// ========================================
 // 2. CONFIGURAR LOS PRECIOS
-// ========================================
+
 
 const precios = {
     "Básico": 150,
@@ -37,9 +31,9 @@ const precios = {
 
 const precioFotografiasExtra = 100;
 
-// ========================================
+
 // 3. FORMATEAR LOS PRECIOS
-// ========================================
+
 
 function formatoPrecio(cantidad) {
     return cantidad.toLocaleString("es-MX", {
@@ -48,9 +42,8 @@ function formatoPrecio(cantidad) {
     });
 }
 
-// ========================================
+
 // 4. SELECCIONAR UN PAQUETE
-// ========================================
 
 botones.forEach(function(boton) {
 
@@ -76,9 +69,9 @@ botones.forEach(function(boton) {
 // También permitir seleccionar desde el formulario
 paqueteSeleccionado.addEventListener("change", calcularCotizacion);
 
-// ========================================
+
 // 5. CALCULAR LA COTIZACIÓN
-// ========================================
+
 
 function calcularCotizacion() {
 
@@ -110,9 +103,9 @@ function calcularCotizacion() {
 // Actualizar el cálculo cuando cambie el servicio adicional
 fotosExtra.addEventListener("change", calcularCotizacion);
 
-// ========================================
+
 // 6. VALIDAR LOS DATOS DEL CLIENTE
-// ========================================
+
 
 function validarFormulario() {
 
@@ -149,9 +142,9 @@ function validarFormulario() {
     return true;
 }
 
-// ========================================
+
 // 7. ENVIAR LA SOLICITUD
-// ========================================
+
 
 formulario.addEventListener("submit", function(event) {
 
