@@ -214,9 +214,12 @@ body {
     text-decoration: none;
     text-align: center;
     border-radius:2.5rem;
-    border: 0.2rem solid var(--azul-marino);
+    border: 0.2rem solid var(--azul-marino );
 }
 
+.enviar-boton:hover{
+    cursor: pointer;
+}
 
 .footer-index{
   background-color: var(--oscuro);
