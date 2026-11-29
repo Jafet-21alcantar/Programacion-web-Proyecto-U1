@@ -1,0 +1,138 @@
+:root {
+    --blanco: #ffffff;
+    --oscuro: #212121;
+    --verde-olivo: #1E2B1E;
+    --gris-carbon: #2B2B2B;
+    --beige: #E8E8E0;
+    --verde-letras: #194b19;
+}
+
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+}
+
+
+
+html {
+    background-color: var(--beige);
+    font-size: 62.5%;
+    box-sizing: border-box;
+}
+
+
+
+.cuadricula_fotos{
+    background-color: var(--oscuro);
+}
+
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.galeria figure {
+  margin: 0;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.galeria img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.galeria figure:hover img {
+  transform: scale(1.05);
+}
+
+.visor {
+  border: none;
+  padding: 0;
+  background: transparent;
+  max-width: 95vw;
+  max-height: 95vh;
+  overflow: visible;
+}
+
+.visor::backdrop {
+  background: rgba(0, 0, 0, 0.2);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.visor-marco {
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+}
+
+.visor img {
+  display: block;
+  max-width: 90vw;
+  max-height: 90vh;
+  object-fit: contain;
+  transform-origin: 0 0;
+  -webkit-user-drag: none;
+}
+
+.visor-cerrar {
+  position: absolute;
+  top: -2.5rem;
+  right: 0;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 2rem;
+  line-height: 1;
+}
+
+
+
+.footer-index{
+  background-color: var(--oscuro);
+  padding: 2rem;
+  margin-top: 1rem;
+  font-size: 1.4rem;
+  font-family: 'Montserrat', sans-serif;
+  
+}
+.footer-div{
+  align-items: center;
+  text-align: center; 
+}
+
+.footer-index p{
+    color: var(--beige);
+    font-size: 1rem;
+    text-align: center;
+}
+
+
+
+.imagen-oliver{
+    width: 17rem;
+    margin-bottom: 1.5rem;
+}

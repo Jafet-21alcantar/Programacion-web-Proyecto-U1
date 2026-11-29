@@ -27,7 +27,7 @@
                 <img src="/img/principal/logo-immersive.png" alt="Immersive Lens" class="nav-logo">
             </a>
             <a href="Contactanos.html" class="">Contactanos</a>
-            <a href="#">Cotizaciones</a>
+            <a href="Cotizacion.html">Cotizaciones</a>
             </nav>
          </header>
 
@@ -37,19 +37,21 @@
 
     <main class="centro sombra">
         <section class="centro-division">
-            <img src="/img/principal/imagen1.png" alt="Seccion1">
+            <a href="Portafolios.html">
+                <img class="imagen-link-portafolios" src="/img/principal/imagen1.png" alt="Seccion1">
+            </a>
             <p>Expresión y belleza en cada mirada.</p>
         </section>  
         
         <section class="centro-division">
-            <img src="img/principal/imagen2.jpeg" alt="Seccion2">
+            <a href="Portafolios.html"><img src="img/principal/imagen2.jpeg" alt="Seccion2"></a>
             <p>Historias que que se cuentan a través de la luz y las sombras.</p>
         </section>
         
         <section class="centro-division">
-            <img src="img/principal/imagen3.jpeg" alt="Seccion3">
+            <a href="Portafolios.html"><img src="img/principal/imagen3.jpeg" alt="Seccion3"></a>
             <p>El cuerpo, el espacio y el momento convertidos en arte.</p>
-        </section>
+        </section> 
     </main>
 
 
@@ -57,7 +59,7 @@
     <!--Seccion de boda parte baja-->
 
     <section class="bodas-seccion">
-        <div>
+        <div class="bodas-contenido">
             <section class="titulo-abajo">
                     <h1>
                         <span>Wedding</span><br>
@@ -71,7 +73,7 @@
         </div>
 
         <section class="ver-mas-boda">
-             <a href="Portafolio-bodas.html" class="ver-mas-boda-boton">VER</a>  
+             <a href="Portafolios.html" class="ver-mas-boda-boton">VER</a>  
         </section>
             
         </div>
@@ -79,19 +81,31 @@
         <!--Termina el texto de boda y comienza la imagen-->
 
         <div class="bodas-imagen">
-            <img src="/img/principal/immersive lens boda.png" alt="foto-bodas">
+            <picture>
+                <!--Resposividad de la parte de bodas-->
+
+                <source
+                    media="(max-width: 768px)" 
+                    srcset="/img/principal/bodas-respo.jpg">
+            
+                <img src="/img/principal/immersive lens boda.png" alt="foto-bodas">
+            
+        </picture>
         </div>
     </section>
 
 
 
     <footer class="footer-index">
-        <div>
+        <div class="footer-div">
+            <img class="imagen-oliver" src="/img/principal/oliver martinez blanco.png" alt="Imagen Oliver">
             <a href=""></a>
             <p>2026 Immersive Lens. Todos los derechos reservados.</p>
         </div>
     </footer>
     <script src="js/script.js"></script>
+
+
 </body>
 </html>
 

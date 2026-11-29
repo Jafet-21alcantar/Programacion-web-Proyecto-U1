@@ -3,7 +3,7 @@
     --oscuro: #212121;
     --verde-olivo: #1E2B1E;
     --gris-carbon: #2B2B2B;
-    --beige: #FFFAF0;
+    --beige: #E8E8E0;
     --verde-letras: #194b19;
 }
 
@@ -27,7 +27,7 @@ html, body {
 
 
 html {
-    background-color: var(--blanco);
+    background-color: var(--beige);
     font-size: 62.5%;
     box-sizing: border-box;
 }
@@ -72,7 +72,8 @@ html {
     max-width: 120rem;
     margin: 0 auto;
 }
-@media (max-width: 767px) {
+
+@media (max-width: 768px) {
     .nav-principal {
         display: grid;
         grid-template-columns: 1fr;
@@ -88,15 +89,15 @@ html {
         text-align: center;
     }
 }
+
 @media(min-width:768px){
     .centro {
         display: grid;
         grid-template-columns: 1fr 1fr 1fr;
         column-gap: 2rem;
     }
+    
 }
-
-
 
 
 .centro{
@@ -131,6 +132,7 @@ html {
     transition: transform 1s cubic-bezier(0.2, 0.6, 0.3, 1);
 }
 
+
 .centro-division:hover img{
     transform: scale(1.07);
 
@@ -143,6 +145,12 @@ html {
     font-size: 1.6rem;
     line-height: 1.5;
     max-width: 25rem;
+}
+
+.centro-division a {
+    display: flex;
+    justify-content: center;
+    width: 100%;
 }
 
 .imagen-principal{
@@ -230,11 +238,17 @@ html {
 
 
 .footer-index{
+  
   background-color: var(--oscuro);
   padding: 2rem;
   margin-top: 3rem;
   font-size: 1.4rem;
   font-family: 'Montserrat', sans-serif;
+  
+}
+.footer-div{
+  align-items: center;
+  text-align: center; 
 }
 
 .footer-index p{
@@ -245,4 +259,70 @@ html {
 
 
 
+.imagen-oliver{
+    width: 17rem;
+    margin-bottom: 1.5rem;
+}
+
+
+@media (max-width: 768px) {
+
+    .centro {
+        display: grid;
+        grid-template-columns: 1fr;
+        row-gap: 3rem;
+        height: auto;
+        min-height: auto;
+        padding: 3rem 1.5rem;
+    }
+
+    .centro-division {
+        width: 100%;
+        margin-top: 0;
+    }
+
+    .centro-division img {
+        width: 55%;
+        max-width: 20rem;
+    }
+
+}
+
+/*Bodas seccion resposividad*/
+
+@media(max-width: 750px){
+
+    .bodas-seccion {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        padding: 3rem 1.5rem;
+    }
+
+    .titulo-abajo h1 {
+        font-size: 5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .parrafo-photoshot p {
+        font-size: 1.7rem;
+        justify-content:space-evenly;
+    }
+
+    .bodas-imagen picture{
+        margin-top: 2rem;
+        display: flex;
+        justify-content: center;
+        width: 100%;
+    }
+
+    .bodas-imagen img {
+        width: 85%;
+        max-width:35rem;
+        height: auto;
+        object-fit: cover;
+    }
+
+}
+
+/*Footer parte baja*/
 
