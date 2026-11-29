@@ -51,7 +51,7 @@ botones.forEach(function(boton) {
 
         const paquete = this.dataset.paquete;
 
-        // Seleccionar el paquete en el formulario
+         // Seleccionar el paquete en el formulario
         paqueteSeleccionado.value = paquete;
 
         // Actualizar los precios
