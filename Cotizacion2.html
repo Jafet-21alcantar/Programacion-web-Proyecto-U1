@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Solicitar cotización</title>
+
+    <link rel="stylesheet" href="css/cotizacion.css">
+</head>
+
+<body>
+
+    <header class="encabezado">
+
+        <p class="subtitulo">COTIZACIONES</p>
+
+        <h1>Solicita tu cotización</h1>
+
+        <div class="linea"></div>
+
+        <p class="descripcion">
+            Completa tus datos para preparar tu sesión fotográfica.
+        </p>
+
+    </header>
+
+    <main class="contenedor">
+
+        <section class="formulario-cotizacion">
+
+            <div class="titulo-formulario">
+                <h2>Datos del cliente</h2>
+
+                <p>
+                    Proporciona la siguiente información
+                    para continuar con tu solicitud.
+                </p>
+            </div>
+
+           
+<form id="formCotizacion" novalidate>
+
+    <div class="formulario-layout">
+
+        <!-- COLUMNA IZQUIERDA: DATOS -->
+
+        <div class="formulario-datos">
+
+            <div class="grupo-campos">
+
+                <div class="campo">
+                    <label for="nombre">Nombre completo</label>
+                    <input type="text" id="nombre"
+                           placeholder="Escribe tu nombre">
+                </div>
+
+                <div class="campo">
+                    <label for="correo">Correo electrónico</label>
+                    <input type="email" id="correo"
+                           placeholder="ejemplo@gmail.com">
+                </div>
+
+                <div class="campo">
+                    <label for="telefono">Número de teléfono</label>
+                    <input type="tel" id="telefono"
+                           placeholder="10 dígitos">
+                </div>
+
+                <div class="campo">
+                    <label for="fecha">Fecha de la sesión</label>
+                    <input type="date" id="fecha">
+                </div>
+
+            </div>
+
+            <div class="campo">
+                <label for="tipoFoto">Tipo de fotografía</label>
+
+                <select id="tipoFoto">
+                    <option value="">Selecciona una opción</option>
+                    <option value="Sesión personal">Sesión personal</option>
+                    <option value="Fotografía familiar">Fotografía familiar</option>
+                    <option value="Fotografía de pareja">Fotografía de pareja</option>
+                    <option value="Eventos">Eventos</option>
+                    <option value="Fotografía de producto">Fotografía de producto</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="paquete">Paquete seleccionado</label>
+
+                <select id="paquete">
+                    <option value="">Selecciona un paquete</option>
+                    <option value="Basico">Básico - $150 MXN</option>
+                    <option value="Estandar">Estándar - $250 MXN</option>
+                    <option value="Premium">Premium - $450 MXN</option>
+                </select>
+            </div>
+
+            <div class="campo">
+
+                <label>Servicios adicionales</label>
+
+                <label class="opcion-extra">
+                    <input type="checkbox" id="fotosExtra">
+                    Fotografías adicionales (+$100 MXN)
+                </label>
+
+            </div>
+
+            <div class="campo">
+                <label for="comentarios">Detalles de la sesión</label>
+
+                <textarea id="comentarios"
+                          rows="4"
+                          placeholder="Describe cómo te gustaría tu sesión..."></textarea>
+            </div>
+
+            <button type="submit" class="boton boton-principal">
+                Enviar solicitud
+            </button>
+
+            <p id="mensaje"></p>
+
+            <a href="index.html" class="volver">
+                ← Regresar a los paquetes
+            </a>
+
+        </div>
+
+        <!-- COLUMNA DERECHA: RESUMEN -->
+
+        <aside class="resumen">
+
+            <h3>Resumen de cotización</h3>
+
+            <p>
+                Paquete:
+                <span id="resumenPaquete">No seleccionado</span>
+            </p>
+
+            <p>
+                Precio:
+                <span id="precioPaquete">$0 MXN</span>
+            </p>
+
+            <p>
+                Adicionales:
+                <span id="precioExtra">$0 MXN</span>
+            </p>
+
+            <div class="total">
+                Total estimado:
+                <span id="total">$0 MXN</span>
+            </div>
+
+        </aside>
+
+    </div>
+
+</form>
+ 
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 Fotografía | Capturando momentos únicos</p>
+    </footer>
+
+    <script src="js/cotizacion.js"></script>
+
+</body>
+</html>
