@@ -175,3 +175,4 @@ main { height: 100vh; height: 100dvh; }
     justify-content: center;
   }
 }
+.card[data-href] { cursor: pointer; }

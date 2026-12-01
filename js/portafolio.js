@@ -73,10 +73,28 @@ carousel.addEventListener('pointermove', e => {
 });
 
 // Al soltar: calcula hasta dónde llegaría por la velocidad y se pega a la foto más cercana
-function soltar() {
+function soltar(e) {
   if (!dragging) return;
   dragging = false;
-  if (performance.now() - lastT > 80) vx = 0;        // si el dedo ya estaba quieto, sin impulso
+
+  // Fue un toque o clic (casi no se movió): abre el link o centra la foto
+  if (e.type === 'pointerup' && Math.abs(e.clientX - startX) < 8) {
+    const el = document.elementFromPoint(e.clientX, e.clientY);
+    const card = el && el.closest('.card');
+    if (card) {
+      const i = cards.indexOf(card);
+      const centrada = Math.abs(current - pos[i]) < TOL;
+      if (centrada && card.dataset.href) {
+        location.href = card.dataset.href;
+        return;
+      }
+      target = pos[i];
+      return;
+    }
+  }
+
+  // Fue un arrastre: impulso y encaje en la foto más cercana
+  if (performance.now() - lastT > 80) vx = 0;
   const proyectado = limitar(target - vx * 300);
   target = pos.reduce((a, p) =>
     Math.abs(p - proyectado) < Math.abs(a - proyectado) ? p : a
