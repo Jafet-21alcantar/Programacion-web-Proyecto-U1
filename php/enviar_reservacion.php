@@ -1,6 +1,14 @@
 
 <?php
+ini_set('display_errors', 1);
+ini_set('display_startup_errors', 1);
+error_reporting(E_ALL);
 
+echo "PHP FUNCIONA CORRECTAMENTE";
+
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    exit('Método no permitido.');
+}
 require_once __DIR__ . '/conexion_mail.php';
 
 // Comprobar que la solicitud sea POST
