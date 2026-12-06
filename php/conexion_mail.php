@@ -16,7 +16,7 @@ function crearCorreo() {
     // Configuración SMTP
     $mail->Host       = 'smtp.hostinger.com';
     $mail->SMTPAuth   = true;
-    $mail->Username   = 'u438998469_oliver';
+    $mail->Username   = 'oliver.martinez@immersive-lens.com';
     $mail->Password   = 'g29EY5gVH8HVnj4';
     $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
     $mail->Port       = 465;
