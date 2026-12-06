@@ -56,6 +56,10 @@ try {
 
     error_log('Error al enviar contacto: ' . $e->getMessage());
 
+    if (isset($mail)) {
+        error_log('PHPMailer ErrorInfo: ' . $mail->ErrorInfo);
+    }
+
     http_response_code(500);
-    echo "No fue posible enviar tu mensaje. Inténtalo nuevamente.";
+    echo "No fue posible enviar tu mensaje. Revisa el registro de errores.";
 }
