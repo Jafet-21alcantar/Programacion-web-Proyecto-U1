@@ -14,12 +14,12 @@ function crearCorreo() {
     $mail->isSMTP();
 
     // Configuración SMTP
-    $mail->Host       = 'srv761.hstgr.io';
+    $mail->Host       = 'smtp.hostinger.com';
     $mail->SMTPAuth   = true;
     $mail->Username   = 'u438998469_oliver';
     $mail->Password   = 'g29EY5gVH8HVnj4';
     $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
-    $mail->Port       = 3306;
+    $mail->Port       = 465;
 
     // Configuración del remitente
     $mail->CharSet = 'UTF-8';
