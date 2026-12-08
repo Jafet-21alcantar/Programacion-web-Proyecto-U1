@@ -1,4 +1,3 @@
-
 // Obtener el paquete seleccionado desde la URL
 const parametros = new URLSearchParams(window.location.search);
 const paqueteURL = parametros.get("paquete");
@@ -36,41 +35,34 @@ if (paqueteURL && precios[paqueteURL]) {
     campoPaquete.value = paqueteURL;
 }
 
-// Función para actualizar el resumen
+// Actualizar el resumen
 function actualizarResumen() {
 
     const paquete = campoPaquete.value;
 
-    let precio = precios[paquete] || 0;
-    let extra = fotosExtra.checked ? precioFotografiasExtra : 0;
+    const precio = precios[paquete] || 0;
+    const extra = fotosExtra.checked ? precioFotografiasExtra : 0;
 
-    let cantidadTotal = precio + extra;
+    const cantidadTotal = precio + extra;
 
-    // Actualizar los datos en pantalla
     resumenPaquete.textContent = nombres[paquete] || "No seleccionado";
-
     precioPaquete.textContent = "$" + precio + " MXN";
-
     precioExtra.textContent = "$" + extra + " MXN";
-
     total.textContent = "$" + cantidadTotal + " MXN";
 }
 
-// Actualizar cuando cambie el paquete
+// Eventos para actualizar el resumen
 campoPaquete.addEventListener("change", actualizarResumen);
-
-// Actualizar cuando se seleccionen fotografías adicionales
 fotosExtra.addEventListener("change", actualizarResumen);
 
-// Mostrar el resumen al abrir la página
+// Mostrar resumen inicial
 actualizarResumen();
 
-// Validar cuando se envíe el formulario
+// Validar y enviar el formulario
 formulario.addEventListener("submit", function(evento) {
 
     evento.preventDefault();
 
-    // Obtener los datos
     const nombre = document.getElementById("nombre").value.trim();
     const correo = document.getElementById("correo").value.trim();
     const telefono = document.getElementById("telefono").value.trim();
@@ -94,27 +86,18 @@ formulario.addEventListener("submit", function(evento) {
 
     // Validar fecha
     const hoy = new Date();
-    hoy.setHours(0, 0, 0, 0);
+    const anio = hoy.getFullYear();
+    const mes = String(hoy.getMonth() + 1).padStart(2, "0");
+    const dia = String(hoy.getDate()).padStart(2, "0");
 
-    const fechaElegida = new Date(fecha + "T00:00:00");
+    const fechaActual = `${anio}-${mes}-${dia}`;
 
-    if (fechaElegida < hoy) {
+    if (fecha < fechaActual) {
         alert("Selecciona una fecha igual o posterior a hoy.");
         return;
     }
 
-    // Confirmación de solicitud
-    alert(
-        "¡Tu solicitud de cotización fue validada correctamente, " +
-        nombre +
-        "!\n\n" +
-        "Paquete: " + nombres[paquete] +
-        "\nTotal estimado: " + total.textContent
-    );
+    // Enviar los datos a PHP
+    formulario.submit();
 
-    formulario.reset();
-
-    // Actualizar resumen después de limpiar el formulario
-    actualizarResumen();
 });
-

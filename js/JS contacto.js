@@ -1,101 +1,58 @@
-
-
-const heading = document.querySelector('h2');
-heading.textContent = "Contactanos";
-heading.classList.add('nueva-clase');
-console.log(heading);
-
-
-const enlaces = document.querySelectorAll('.nav-principal a');
-console.log(enlaces);
-
-enlaces[0].textContent = 'Sobre Nosotros';
-enlaces[0].href = 'Sobre_N.html';
-
-
-const nuevoEnlace = document.createElement('A');
-nuevoEnlace.href = "Cotizacion.html";
-nuevoEnlace.textContent = "Cotizaciones";
-nuevoEnlace.classList.add("navegacion__enlace");
-
-const navegacion = document.querySelector(".nav-principal");
-;
-
-
-console.log(1);
-
-window.addEventListener('load', function(){
-    console.log(2);
-});
-
-window.onload = function(){
-    console.log(3);
-};
-
-document.addEventListener('DOMContentLoaded', function(){
-    console.log(4);
-});
-
-console.log(5);
-
+const formulario = document.querySelector('.formulario-contacto');
 
 const nombre = document.querySelector('#nombre');
 const telefono = document.querySelector('#telefono');
-const email = document.querySelector('#email');
+const email = document.querySelector('#correo');
 const mensaje = document.querySelector('#mensaje');
 
-nombre.addEventListener('input', leerTexto);
-telefono.addEventListener('input', leerTexto);
-email.addEventListener('input', leerTexto);
-mensaje.addEventListener('input', leerTexto);
+// Validar el formulario antes de enviarlo
+formulario.addEventListener('submit', function(evento) {
 
-
-const datos = {
-    nombre: '',
-    telefono: '',
-    email: '',
-    mensaje: ''
-};
-
-function leerTexto(e){
-    datos[e.target.id] = e.target.value;
-    console.log(datos);
-}
-
-
-const formulario = document.querySelector('.formulario');
-
-formulario.addEventListener('submit', function(evento){
     evento.preventDefault();
 
-    const {nombre, telefono, email, mensaje} = datos;
+    const datos = {
+        nombre: nombre.value.trim(),
+        telefono: telefono.value.trim(),
+        email: email.value.trim(),
+        mensaje: mensaje.value.trim()
+    };
 
-    if(nombre == '' || telefono == '' || email == '' || mensaje == ''){
-        mostrarError('Todos los campos son obligatorios!!');
+    // Validar campos obligatorios
+    if (
+        datos.nombre === '' ||
+        datos.email === '' ||
+        datos.mensaje === ''
+    ) {
+        mostrarError('Completa todos los campos obligatorios.');
         return;
     }
 
-    mostrarMensaje('Formulario enviado correctamente');
+    // Validar correo
+    const expresionCorreo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!expresionCorreo.test(datos.email)) {
+        mostrarError('Ingresa un correo electrónico válido.');
+        return;
+    }
+
+    // Permitir el envío real hacia PHP
+    formulario.submit();
+
 });
 
-function mostrarError(mensaje){
-    const error = document.createElement('P');
+function mostrarError(mensaje) {
+
+    const alertaAnterior = formulario.querySelector('.error');
+
+    if (alertaAnterior) {
+        alertaAnterior.remove();
+    }
+
+    const error = document.createElement('p');
+
     error.textContent = mensaje;
     error.classList.add('error');
+
     formulario.appendChild(error);
 
-    setTimeout(() => {
-        error.remove();
-    }, 3000);
-}
-
-function mostrarMensaje(mensaje){
-    const alerta = document.createElement('P');
-    alerta.textContent = mensaje;
-    alerta.classList.add('correcto');
-    formulario.appendChild(alerta);
-
-    setTimeout(() => {
-        alerta.remove();
-    }, 3000);
 }
