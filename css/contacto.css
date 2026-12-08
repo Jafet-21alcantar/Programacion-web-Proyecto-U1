@@ -24,12 +24,48 @@ body {
 }
 
 
+.nav-logo{
+    height: 5rem;
+
+}
+
+.header{
+    background-color: var(--beige);
+}
+
+
+.nav-principal {
+    font-family: 'Montserrat', sans-serif;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem 1.5rem;
+    font-size: 1rem;
+    color: var(--oscuro);
+    
+}
+
+.nav-principal a{
+    color: var(--gris-carbon);
+    text-decoration: none;
+    font-size: 2.4rem;
+    font-weight: 700;
+    padding: 1rem;
+
+}
+
+.nav-principal a:hover{
+    text-decoration: underline;
+
+}
+
+
 .contacto {
     width: 100%;
     min-height: 85vh;
     display: grid;
     grid-template-columns: 1fr 1fr;
-    background-image: url("../img/contacto/fondo-contacto.jpg");
+    background-color: var(--beige);
     background-position: center;
     background-repeat: no-repeat;
     background-size: cover;
@@ -40,36 +76,6 @@ body {
     min-width: 0;
 }
 
-
-.logo-immersive {
-    position: absolute;
-    top: 2rem;
-    left: 1.2rem;
-    display: block;
-    z-index: 2;
-}
-
-.logo-immersive img {
-    display: block;
-    width: 25rem;
-    max-width: 100%;
-    height: auto;
-}
-
-
-.icono-casa {
-    position: absolute;
-    top: 2rem;
-    right: 2.5rem;
-    display: block;
-    z-index: 2;
-}
-
-.icono-casa img {
-    display: block;
-    width: 4rem;
-    height: auto;
-}
 
 
 .oliver-azul {
@@ -116,7 +122,7 @@ body {
 
 
 .contenido-contacto h1 {
-    color: var(--azul-marino);
+    color: var(--gris-carbon);
 
     font-family: Georgia, serif;
     font-size: 5.5rem;
@@ -146,12 +152,12 @@ body {
 
     font-family: Georgia, serif;
     font-size: 3rem;
-    color: var(--azul-marino);
+    color: var(--gris-carbon);
 
     background: transparent;
 
     border: none;
-    border-bottom: 0.4rem solid var(--azul-marino);
+    border-bottom: 0.4rem solid var(--gris-carbon);
 
     outline: none;
 }
@@ -159,7 +165,7 @@ body {
 
 
 .campo input::placeholder {
-    color: var(--azul-marino);
+    color: var(--gris-carbon);
     opacity: 1;
 }
 
@@ -176,16 +182,16 @@ body {
     padding: 2rem;
     font-family: Georgia, serif;
     font-size: 3rem;
-    color: var(--azul-marino);
+    color: var(--gris-carbon);
     background: transparent;
-    border: 0.3rem solid var(--azul-marino);
+    border: 0.3rem solid var(--gris-carbon);
     outline: none;
     resize: none;
 }
 
 
 .campo-mensaje textarea::placeholder {
-    color: var(--azul-marino);
+    color: var(--gris-carbon);
     opacity: 1;
 }
 
@@ -193,7 +199,7 @@ body {
 
 .campo input:focus,
 .campo-mensaje textarea:focus {
-    border-color: #344B83;
+    border-color: var(--gris-carbon);
 }
 
 .enviar{
@@ -210,11 +216,11 @@ body {
     display: inline-block;
     font-size: 1.5rem;
     padding: 0.7rem 2.6rem;
-    color: var(--azul-marino);
+    color: var(--gris-carbon);
     text-decoration: none;
     text-align: center;
     border-radius:2.5rem;
-    border: 0.2rem solid var(--azul-marino );
+    border: 0.2rem solid var(--gris-carbon);
 }
 
 .enviar-boton:hover{
