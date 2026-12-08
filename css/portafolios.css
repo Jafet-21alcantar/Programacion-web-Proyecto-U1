@@ -10,7 +10,7 @@
 html {
   background:
     linear-gradient(rgba(0,0,0,.6), rgba(0,0,0,.6)),
-    url("../img/fondo.png") center / cover no-repeat #0b0b0b;
+    url("../img/principal/fondo.png") center / cover no-repeat #0b0b0b;
   touch-action: none;
 }
 
@@ -31,7 +31,7 @@ body::before {
   z-index: -1;
   background:
     linear-gradient(rgba(0,0,0,.6), rgba(0,0,0,.6)),
-    url("../img/fondo.png") center / cover no-repeat;   /* si lo conviertes a .jpg, cambia el nombre aquí */
+    url("../img/principal/fondo.png") center / cover no-repeat;   /* si lo conviertes a .jpg, cambia el nombre aquí */
 }
 
 /* Menú flotando encima del carrusel */
