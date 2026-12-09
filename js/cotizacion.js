@@ -37,7 +37,6 @@ if (paqueteURL && precios[paqueteURL]) {
 
 // Actualizar el resumen
 function actualizarResumen() {
-
     const paquete = campoPaquete.value;
 
     const precio = precios[paquete] || 0;
@@ -59,8 +58,7 @@ fotosExtra.addEventListener("change", actualizarResumen);
 actualizarResumen();
 
 // Validar y enviar el formulario
-formulario.addEventListener("submit", function(evento) {
-
+formulario.addEventListener("submit", async function(evento) {
     evento.preventDefault();
 
     const nombre = document.getElementById("nombre").value.trim();
@@ -97,7 +95,30 @@ formulario.addEventListener("submit", function(evento) {
         return;
     }
 
-    // Enviar los datos a PHP
-    formulario.submit();
+    // Enviar los datos a PHP sin abandonar la página
+    try {
+        const respuesta = await fetch(formulario.action, {
+            method: "POST",
+            body: new FormData(formulario)
+        });
 
+        const resultado = await respuesta.json();
+
+        if (!respuesta.ok || !resultado.success) {
+            alert(resultado.message || "No fue posible enviar tu solicitud.");
+            return;
+        }
+
+        // Mostrar confirmación
+        alert(resultado.message);
+
+        // Limpiar los campos
+        formulario.reset();
+
+        // Actualizar el resumen después de limpiar
+        actualizarResumen();
+
+    } catch (error) {
+        alert("Ocurrió un error al enviar tu solicitud. Inténtalo nuevamente.");
+    }
 });

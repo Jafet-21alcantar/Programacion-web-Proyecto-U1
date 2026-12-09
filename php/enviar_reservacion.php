@@ -1,10 +1,20 @@
 <?php
-
 require_once __DIR__ . '/conexion_mail.php';
+
+header('Content-Type: application/json; charset=utf-8');
+
+function responder($success, $message, $status = 200) {
+    http_response_code($status);
+    echo json_encode([
+        'success' => $success,
+        'message' => $message
+    ]);
+    exit;
+}
 
 // Comprobar que la solicitud sea POST
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    exit('Método no permitido.');
+    responder(false, 'Método no permitido.', 405);
 }
 
 // Recibir los datos del formulario
@@ -18,20 +28,13 @@ $fotosExtra = isset($_POST['fotosExtra']);
 $comentarios = trim($_POST['comentarios'] ?? '');
 
 // Validar campos obligatorios
-if (
-    $nombre === '' ||
-    $correo === '' ||
-    $telefono === '' ||
-    $fecha === '' ||
-    $tipoFoto === '' ||
-    $paquete === ''
-) {
-    exit('Por favor, completa todos los campos obligatorios.');
+if ($nombre === '' || $correo === '' || $telefono === '' || $fecha === '' || $tipoFoto === '' || $paquete === '') {
+    responder(false, 'Por favor, completa todos los campos obligatorios.', 400);
 }
 
 // Validar correo
 if (!filter_var($correo, FILTER_VALIDATE_EMAIL)) {
-    exit('El correo electrónico no es válido.');
+    responder(false, 'El correo electrónico no es válido.', 400);
 }
 
 // Definir precios
@@ -49,7 +52,7 @@ $nombres = [
 
 // Comprobar paquete
 if (!isset($precios[$paquete])) {
-    exit('El paquete seleccionado no es válido.');
+    responder(false, 'El paquete seleccionado no es válido.', 400);
 }
 
 // Calcular precios en el servidor
@@ -61,24 +64,20 @@ $total = $precioPaquete + $precioExtra;
 $fechaObjeto = DateTime::createFromFormat('!Y-m-d', $fecha);
 
 if (!$fechaObjeto || $fechaObjeto->format('Y-m-d') !== $fecha) {
-    exit('La fecha seleccionada no es válida.');
+    responder(false, 'La fecha seleccionada no es válida.', 400);
 }
 
 $hoy = new DateTime('today');
 
 if ($fechaObjeto < $hoy) {
-    exit('La fecha debe ser igual o posterior a hoy.');
+    responder(false, 'La fecha debe ser igual o posterior a hoy.', 400);
 }
 
 // Preparar y enviar correo
 try {
-
     $mail = crearCorreo();
 
-    // Responder directamente al cliente
     $mail->addReplyTo($correo, $nombre);
-
-    // Configurar correo
     $mail->isHTML(true);
     $mail->Subject = 'Nueva solicitud de cotización - Immersive Lens';
 
@@ -86,26 +85,22 @@ try {
         <h2>Nueva solicitud de cotización</h2>
 
         <h3>Datos del cliente</h3>
-
         <p><strong>Nombre:</strong> " . htmlspecialchars($nombre, ENT_QUOTES, 'UTF-8') . "</p>
         <p><strong>Correo:</strong> " . htmlspecialchars($correo, ENT_QUOTES, 'UTF-8') . "</p>
         <p><strong>Teléfono:</strong> " . htmlspecialchars($telefono, ENT_QUOTES, 'UTF-8') . "</p>
 
         <h3>Detalles de la sesión</h3>
-
         <p><strong>Fecha solicitada:</strong> " . htmlspecialchars($fecha, ENT_QUOTES, 'UTF-8') . "</p>
         <p><strong>Tipo de fotografía:</strong> " . htmlspecialchars($tipoFoto, ENT_QUOTES, 'UTF-8') . "</p>
         <p><strong>Paquete:</strong> " . htmlspecialchars($nombres[$paquete], ENT_QUOTES, 'UTF-8') . "</p>
         <p><strong>Fotografías adicionales:</strong> " . ($fotosExtra ? 'Sí' : 'No') . "</p>
 
         <h3>Resumen de precios</h3>
-
         <p><strong>Precio del paquete:</strong> $" . $precioPaquete . " MXN</p>
         <p><strong>Adicionales:</strong> $" . $precioExtra . " MXN</p>
         <p><strong>Total estimado:</strong> $" . $total . " MXN</p>
 
         <h3>Comentarios del cliente</h3>
-
         <p>" . nl2br(htmlspecialchars($comentarios, ENT_QUOTES, 'UTF-8')) . "</p>
     ";
 
@@ -123,25 +118,16 @@ try {
         "Total: $" . $total . " MXN\n" .
         "Comentarios: $comentarios";
 
-    // Enviar correo
     $mail->send();
 
-    echo "
-        <h2>¡Solicitud enviada correctamente!</h2>
-        <p>Gracias, " . htmlspecialchars($nombre, ENT_QUOTES, 'UTF-8') . ".</p>
-        <p>Hemos recibido tu solicitud de cotización.</p>
-        <a href='../Cotizacion2.html'>Regresar a cotizaciones</a>
-    ";
+    responder(true, '¡Solicitud enviada correctamente! Hemos recibido tu solicitud de cotización.');
 
 } catch (Throwable $e) {
-
     error_log('Error al enviar cotización: ' . $e->getMessage());
 
     if (isset($mail)) {
         error_log('PHPMailer ErrorInfo: ' . $mail->ErrorInfo);
     }
 
-    http_response_code(500);
-
-    echo 'No fue posible enviar tu solicitud. Revisa el registro de errores.';
+    responder(false, 'No fue posible enviar tu solicitud. Inténtalo nuevamente.', 500);
 }

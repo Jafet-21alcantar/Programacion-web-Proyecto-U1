@@ -5,9 +5,7 @@ const telefono = document.querySelector('#telefono');
 const email = document.querySelector('#correo');
 const mensaje = document.querySelector('#mensaje');
 
-// Validar el formulario antes de enviarlo
-formulario.addEventListener('submit', function(evento) {
-
+formulario.addEventListener('submit', async function(evento) {
     evento.preventDefault();
 
     const datos = {
@@ -17,17 +15,11 @@ formulario.addEventListener('submit', function(evento) {
         mensaje: mensaje.value.trim()
     };
 
-    // Validar campos obligatorios
-    if (
-        datos.nombre === '' ||
-        datos.email === '' ||
-        datos.mensaje === ''
-    ) {
+    if (datos.nombre === '' || datos.email === '' || datos.mensaje === '') {
         mostrarError('Completa todos los campos obligatorios.');
         return;
     }
 
-    // Validar correo
     const expresionCorreo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     if (!expresionCorreo.test(datos.email)) {
@@ -35,24 +27,38 @@ formulario.addEventListener('submit', function(evento) {
         return;
     }
 
-    // Permitir el envío real hacia PHP
-    formulario.submit();
+    try {
+        const respuesta = await fetch(formulario.action, {
+            method: 'POST',
+            body: new FormData(formulario)
+        });
 
+        const resultado = await respuesta.json();
+
+        if (!respuesta.ok || !resultado.success) {
+            mostrarError(resultado.message || 'No fue posible enviar tu mensaje.');
+            return;
+        }
+
+        alert(resultado.message);
+        formulario.reset();
+
+        const alertaAnterior = formulario.querySelector('.error');
+        if (alertaAnterior) alertaAnterior.remove();
+
+    } catch (error) {
+        mostrarError('Ocurrió un error al enviar el mensaje. Inténtalo nuevamente.');
+    }
 });
 
 function mostrarError(mensaje) {
-
     const alertaAnterior = formulario.querySelector('.error');
 
-    if (alertaAnterior) {
-        alertaAnterior.remove();
-    }
+    if (alertaAnterior) alertaAnterior.remove();
 
     const error = document.createElement('p');
-
     error.textContent = mensaje;
     error.classList.add('error');
 
     formulario.appendChild(error);
-
 }
