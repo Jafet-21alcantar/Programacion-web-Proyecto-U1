@@ -1,42 +1,35 @@
-// Obtener el paquete seleccionado desde la URL
 const parametros = new URLSearchParams(window.location.search);
 const paqueteURL = parametros.get("paquete");
 
-// Obtener elementos del formulario
 const formulario = document.getElementById("formCotizacion");
 const campoPaquete = document.getElementById("paquete");
 const fotosExtra = document.getElementById("fotosExtra");
 
-// Elementos del resumen
 const resumenPaquete = document.getElementById("resumenPaquete");
 const precioPaquete = document.getElementById("precioPaquete");
 const precioExtra = document.getElementById("precioExtra");
 const total = document.getElementById("total");
 
-// Precios de los paquetes
 const precios = {
     Basico: 150,
     Estandar: 250,
     Premium: 450
 };
 
-// Nombres de los paquetes
 const nombres = {
     Basico: "Básico",
     Estandar: "Estándar",
     Premium: "Premium"
 };
 
-// Precio de las fotografías adicionales
 const precioFotografiasExtra = 100;
 
-// Seleccionar automáticamente el paquete de la URL
 if (paqueteURL && precios[paqueteURL]) {
     campoPaquete.value = paqueteURL;
 }
 
-// Actualizar el resumen
 function actualizarResumen() {
+
     const paquete = campoPaquete.value;
 
     const precio = precios[paquete] || 0;
@@ -50,15 +43,13 @@ function actualizarResumen() {
     total.textContent = "$" + cantidadTotal + " MXN";
 }
 
-// Eventos para actualizar el resumen
 campoPaquete.addEventListener("change", actualizarResumen);
 fotosExtra.addEventListener("change", actualizarResumen);
 
-// Mostrar resumen inicial
 actualizarResumen();
 
-// Validar y enviar el formulario
 formulario.addEventListener("submit", async function(evento) {
+
     evento.preventDefault();
 
     const nombre = document.getElementById("nombre").value.trim();
@@ -68,13 +59,11 @@ formulario.addEventListener("submit", async function(evento) {
     const tipo = document.getElementById("tipoFoto").value;
     const paquete = campoPaquete.value;
 
-    // Validar campos obligatorios
     if (!nombre || !correo || !telefono || !fecha || !paquete || !tipo) {
         alert("Por favor, completa todos los campos obligatorios.");
         return;
     }
 
-    // Validar correo
     const expresionCorreo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     if (!expresionCorreo.test(correo)) {
@@ -82,7 +71,6 @@ formulario.addEventListener("submit", async function(evento) {
         return;
     }
 
-    // Validar fecha
     const hoy = new Date();
     const anio = hoy.getFullYear();
     const mes = String(hoy.getMonth() + 1).padStart(2, "0");
@@ -95,8 +83,11 @@ formulario.addEventListener("submit", async function(evento) {
         return;
     }
 
-    // Enviar los datos a PHP sin abandonar la página
+    const boton = formulario.querySelector('[type="submit"]');
+    boton.disabled = true;
+
     try {
+
         const respuesta = await fetch(formulario.action, {
             method: "POST",
             body: new FormData(formulario)
@@ -104,21 +95,17 @@ formulario.addEventListener("submit", async function(evento) {
 
         const resultado = await respuesta.json();
 
-        if (!respuesta.ok || !resultado.success) {
-            alert(resultado.message || "No fue posible enviar tu solicitud.");
-            return;
+        alert(resultado.mensaje);
+
+        if (resultado.ok) {
+            formulario.reset();
+            actualizarResumen();
         }
 
-        // Mostrar confirmación
-        alert(resultado.message);
-
-        // Limpiar los campos
-        formulario.reset();
-
-        // Actualizar el resumen después de limpiar
-        actualizarResumen();
-
     } catch (error) {
-        alert("Ocurrió un error al enviar tu solicitud. Inténtalo nuevamente.");
+        alert("No se pudo conectar con el servidor.");
+    } finally {
+        boton.disabled = false;
     }
+
 });
