@@ -32,6 +32,30 @@ html {
     box-sizing: border-box;
 }
 
+.header {
+  padding: 1rem;
+  background-color: var(--oscuro);
+  position: relative;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 10;
+}
+.nav-principal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 40px;
+}
+.nav-principal a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 20px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.nav-logo { height: 36px; width: auto; display: block; }
+
 
 
 .cuadricula_fotos{
@@ -135,4 +159,34 @@ html {
 .imagen-oliver{
     width: 17rem;
     margin-bottom: 1.5rem;
+}
+
+@media (max-width: 768px) {
+  :root { --gap: 24px; }
+  .nav-principal { padding: 16px 20px; }
+  .nav-principal a { font-size: 11px; letter-spacing: .04em; }
+  .nav-logo { height: 26px; }
+  .glass {
+    bottom: 24px;
+    padding: 14px 18px;
+    backdrop-filter: blur(8px);          /* menos desenfoque = menos carga para el celular */
+    -webkit-backdrop-filter: blur(8px);
+  }
+  .glass h2 { font-size: 16px; }
+  .glass p { font-size: 13px; }
+}
+
+/* ---------- Celular angosto: logo arriba, enlaces abajo ---------- */
+@media (max-width: 480px) {
+  .nav-principal {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 20px;
+  }
+  .nav-principal a:nth-child(2) {
+    order: -1;
+    flex: 0 0 100%;
+    display: flex;
+    justify-content: center;
+  }
 }
