@@ -6,6 +6,7 @@ const email = document.querySelector('#correo');
 const mensaje = document.querySelector('#mensaje');
 
 formulario.addEventListener('submit', async function(evento) {
+
     evento.preventDefault();
 
     const datos = {
@@ -15,7 +16,11 @@ formulario.addEventListener('submit', async function(evento) {
         mensaje: mensaje.value.trim()
     };
 
-    if (datos.nombre === '' || datos.email === '' || datos.mensaje === '') {
+    if (
+        datos.nombre === '' ||
+        datos.email === '' ||
+        datos.mensaje === ''
+    ) {
         mostrarError('Completa todos los campos obligatorios.');
         return;
     }
@@ -27,7 +32,13 @@ formulario.addEventListener('submit', async function(evento) {
         return;
     }
 
+    quitarError();
+
+    const boton = formulario.querySelector('[type="submit"]');
+    boton.disabled = true;
+
     try {
+
         const respuesta = await fetch(formulario.action, {
             method: 'POST',
             body: new FormData(formulario)
@@ -35,30 +46,40 @@ formulario.addEventListener('submit', async function(evento) {
 
         const resultado = await respuesta.json();
 
-        if (!respuesta.ok || !resultado.success) {
-            mostrarError(resultado.message || 'No fue posible enviar tu mensaje.');
-            return;
+        if (resultado.ok) {
+            alert(resultado.mensaje);
+            formulario.reset();
+        } else {
+            mostrarError(resultado.mensaje);
         }
 
-        alert(resultado.message);
-        formulario.reset();
-
-        const alertaAnterior = formulario.querySelector('.error');
-        if (alertaAnterior) alertaAnterior.remove();
-
     } catch (error) {
-        mostrarError('Ocurrió un error al enviar el mensaje. Inténtalo nuevamente.');
+        mostrarError('No se pudo conectar con el servidor.');
+    } finally {
+        boton.disabled = false;
     }
+
 });
 
-function mostrarError(mensaje) {
+function quitarError() {
+
     const alertaAnterior = formulario.querySelector('.error');
 
-    if (alertaAnterior) alertaAnterior.remove();
+    if (alertaAnterior) {
+        alertaAnterior.remove();
+    }
+
+}
+
+function mostrarError(mensaje) {
+
+    quitarError();
 
     const error = document.createElement('p');
+
     error.textContent = mensaje;
     error.classList.add('error');
 
     formulario.appendChild(error);
+
 }

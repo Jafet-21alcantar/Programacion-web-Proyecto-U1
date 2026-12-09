@@ -1,12 +1,18 @@
 <?php
+
 require_once __DIR__ . '/conexion_mail.php';
 
 header('Content-Type: application/json; charset=utf-8');
 
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    http_response_code(405);
-    echo json_encode(['success' => false, 'message' => 'Método no permitido.']);
+function responder($ok, $mensaje, $codigo = 200)
+{
+    http_response_code($codigo);
+    echo json_encode(['ok' => $ok, 'mensaje' => $mensaje]);
     exit;
+}
+
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    responder(false, 'Método no permitido.', 405);
 }
 
 $nombre = trim($_POST['nombre'] ?? '');
@@ -15,20 +21,19 @@ $telefono = trim($_POST['telefono'] ?? '');
 $mensaje = trim($_POST['mensaje'] ?? '');
 
 if ($nombre === '' || $correo === '' || $mensaje === '') {
-    http_response_code(400);
-    echo json_encode(['success' => false, 'message' => 'Completa los campos obligatorios.']);
-    exit;
+    responder(false, 'Por favor, completa los campos obligatorios.', 400);
 }
 
 if (!filter_var($correo, FILTER_VALIDATE_EMAIL)) {
-    http_response_code(400);
-    echo json_encode(['success' => false, 'message' => 'El correo electrónico no es válido.']);
-    exit;
+    responder(false, 'El correo electrónico no es válido.', 400);
 }
 
 try {
+
     $mail = crearCorreo();
+
     $mail->addReplyTo($correo, $nombre);
+
     $mail->isHTML(true);
     $mail->Subject = 'Nuevo mensaje desde Contactanos - Immersive Lens';
 
@@ -40,25 +45,23 @@ try {
         <p><strong>Mensaje:</strong><br>" . nl2br(htmlspecialchars($mensaje)) . "</p>
     ";
 
-    $mail->AltBody = "Nombre: $nombre\nCorreo: $correo\nTeléfono: $telefono\nMensaje: $mensaje";
+    $mail->AltBody =
+        "Nombre: $nombre\n" .
+        "Correo: $correo\n" .
+        "Teléfono: $telefono\n" .
+        "Mensaje: $mensaje";
 
     $mail->send();
 
-    echo json_encode([
-        'success' => true,
-        'message' => '¡Tu mensaje se envió correctamente!'
-    ]);
+    responder(true, '¡Tu mensaje se envió correctamente!');
 
 } catch (Throwable $e) {
+
     error_log('Error al enviar contacto: ' . $e->getMessage());
 
     if (isset($mail)) {
         error_log('PHPMailer ErrorInfo: ' . $mail->ErrorInfo);
     }
 
-    http_response_code(500);
-    echo json_encode([
-        'success' => false,
-        'message' => 'No fue posible enviar tu mensaje. Inténtalo nuevamente.'
-    ]);
+    responder(false, 'No fue posible enviar tu mensaje. Inténtalo de nuevo más tarde.', 500);
 }
